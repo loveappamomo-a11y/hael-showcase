@@ -2,11 +2,14 @@
 // Sign-up, login and the dashboard are turned off; the real app runs on Brandon's own computer.
 (() => {
   const PORTFOLIO = 'https://brandon-lee-portfolio.onrender.com/#projects';
+  // Public plan list, copied from Hael's /api/pricing (no account or private data)
+  const PRICING = {"plans":[{"id":"starter","name":"Starter","price":19,"credits":600,"blurb":"One company on autopilot","yearlyPrice":228,"yearlyCredits":7200},{"id":"growth","name":"Growth","price":49,"credits":2000,"blurb":"A few companies, working daily","featured":true,"yearlyPrice":588,"yearlyCredits":24000},{"id":"scale","name":"Scale","price":149,"credits":7000,"blurb":"A portfolio of companies","yearlyPrice":1788,"yearlyCredits":84000}],"packs":[{"id":"small","name":"250 credits","price":10,"credits":250},{"id":"large","name":"1,500 credits","price":49,"credits":1500}],"costs":{"plan":2,"chat":1,"task":5,"engineering":10,"research":15,"ideas":2,"photo":1,"cost":2,"review":5},"freeCredits":0};
   const realFetch = window.fetch.bind(window);
   window.fetch = (input, opts) => {
     const url = typeof input === 'string' ? input : input.url;
     if (url.startsWith('/api/')) {
-      return Promise.resolve(new Response(JSON.stringify({ user: null, canSignUp: false, freeCredits: 0 }),
+      const body = url.startsWith('/api/pricing') ? PRICING : { user: null, canSignUp: false, freeCredits: 0 };
+      return Promise.resolve(new Response(JSON.stringify(body),
         { status: 200, headers: { 'Content-Type': 'application/json' } }));
     }
     return realFetch(input, opts);
