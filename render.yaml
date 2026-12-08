@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: brandon-hael
+    runtime: static
+    buildCommand: echo "Static showcase, no build step"
+    staticPublishPath: ./
